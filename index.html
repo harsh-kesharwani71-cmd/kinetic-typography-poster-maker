@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="Create animated kinetic typography posters and export them as PNG files.">
+  <title>Kinetic Typography Poster Maker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Kinetic Studio home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>KINETIC</strong><small>TYPE STUDIO / 001</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-status"><i></i> LIVE CANVAS</span>
+        <button class="button button-export" id="exportBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+          Export PNG
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="workspace">
+      <aside class="controls-panel" aria-label="Poster settings">
+        <div class="panel-heading">
+          <div><span class="eyebrow">CREATIVE WORKSPACE</span><h1>Poster controls</h1></div>
+          <span class="panel-index">01—04</span>
+        </div>
+
+        <section class="control-section">
+          <div class="section-title"><span>01</span><h2>Content</h2></div>
+          <label class="field-label" for="headlineInput">Primary text</label>
+          <textarea id="headlineInput" class="text-field headline-field" rows="2" maxlength="36" spellcheck="false">MAKE
+SOME NOISE</textarea>
+          <div class="field-meta"><span>MAIN HEADLINE</span><span id="headlineCount">14 / 36</span></div>
+          <label class="field-label field-label-gap" for="taglineInput">Secondary tagline</label>
+          <input id="taglineInput" class="text-field" type="text" maxlength="64" value="FORM FOLLOWS FEELING — 2026">
+        </section>
+
+        <section class="control-section">
+          <div class="section-title"><span>02</span><h2>Motion system</h2></div>
+          <label class="field-label" for="modeSelect">Kinetic mode</label>
+          <div class="select-wrap">
+            <select id="modeSelect" class="select-field">
+              <option value="wave">Wave Stack</option>
+              <option value="radial">Spiral / Radial Echo</option>
+              <option value="grid">Grid Perspective</option>
+              <option value="cursor">Cursor Repel / Tilt</option>
+            </select>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+          </div>
+          <div class="control-row range-row">
+            <label class="field-label" for="repeatRange">Repetition count</label>
+            <output id="repeatValue" for="repeatRange">8</output>
+          </div>
+          <input id="repeatRange" class="range-control" type="range" min="2" max="18" value="8">
+          <div class="range-ends"><span>LESS</span><span>MORE</span></div>
+          <div class="control-row range-row range-top-gap">
+            <label class="field-label" for="amplitudeRange">Wave amplitude</label>
+            <output id="amplitudeValue" for="amplitudeRange">42</output>
+          </div>
+          <input id="amplitudeRange" class="range-control" type="range" min="0" max="110" value="42">
+          <div class="range-ends"><span>SUBTLE</span><span>INTENSE</span></div>
+          <div class="control-row range-row range-top-gap">
+            <label class="field-label" for="speedRange">Animation speed</label>
+            <output id="speedValue" for="speedRange">1.0×</output>
+          </div>
+          <input id="speedRange" class="range-control" type="range" min="0" max="25" value="10">
+          <div class="range-ends"><span>SLOW</span><span>FAST</span></div>
+          <div class="motion-actions">
+            <button id="motionBtn" class="button button-motion" type="button" aria-pressed="false">
+              <svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11m7-11v11"/></svg>
+              <span>Pause motion</span>
+            </button>
+            <span class="motion-hint" id="motionState">MOTION ON</span>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <div class="section-title"><span>03</span><h2>Typography</h2></div>
+          <div class="two-col-fields">
+            <div>
+              <label class="field-label" for="fontSelect">Font style</label>
+              <div class="select-wrap">
+                <select id="fontSelect" class="select-field">
+                  <option value="sans">Grotesk</option>
+                  <option value="condensed" selected>Condensed</option>
+                  <option value="serif">Editorial Serif</option>
+                  <option value="mono">Monospace</option>
+                </select>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="weightSelect">Font weight</label>
+              <div class="select-wrap">
+                <select id="weightSelect" class="select-field">
+                  <option value="500">Medium</option>
+                  <option value="700">Bold</option>
+                  <option value="800" selected>Extra bold</option>
+                  <option value="900">Black</option>
+                </select>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="control-section palette-section">
+          <div class="section-title"><span>04</span><h2>Color direction</h2></div>
+          <div class="palette-list" id="paletteList" role="group" aria-label="Color themes">
+            <button class="palette-option is-selected" type="button" data-palette="volt" aria-pressed="true" aria-label="Volt theme"><span class="swatches"><i></i><i></i><i></i></span><span>Volt / Acid</span><b>01</b></button>
+            <button class="palette-option" type="button" data-palette="oxide" aria-pressed="false" aria-label="Oxide theme"><span class="swatches"><i></i><i></i><i></i></span><span>Oxide / Heat</span><b>02</b></button>
+            <button class="palette-option" type="button" data-palette="glacier" aria-pressed="false" aria-label="Glacier theme"><span class="swatches"><i></i><i></i><i></i></span><span>Glacier / Cold</span><b>03</b></button>
+            <button class="palette-option" type="button" data-palette="mono" aria-pressed="false" aria-label="Mono theme"><span class="swatches"><i></i><i></i><i></i></span><span>Mono / Print</span><b>04</b></button>
+          </div>
+        </section>
+
+        <div class="panel-footer">
+          <button id="randomizeBtn" class="button button-random" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4M4 7h3.5a4 4 0 0 1 3.2 1.6l3.6 4.8A4 4 0 0 0 17.5 15H20M4 17h3.5a4 4 0 0 0 3.2-1.6M16 17l4 4-4 0"/></svg>
+            Randomize style
+          </button>
+          <p>Move your pointer over the poster to influence the composition.</p>
+        </div>
+      </aside>
+
+      <section class="preview-area" aria-label="Live poster preview">
+        <div class="preview-topline">
+          <div><span class="eyebrow">ARTBOARD / PORTRAIT 4:5</span><h2>Untitled composition <span class="unsaved-dot"></span></h2></div>
+          <span class="preview-resolution">800 × 1000 <i>PX</i></span>
+        </div>
+        <div class="poster-stage" id="posterStage">
+          <div class="stage-corner stage-corner-tl">Y: 000 / X: 000</div>
+          <div class="stage-corner stage-corner-tr">LIVE PREVIEW</div>
+          <canvas id="posterCanvas" width="800" height="1000" aria-label="Animated kinetic typography poster preview">Your browser does not support HTML Canvas.</canvas>
+          <div class="stage-corner stage-corner-bl">KINETIC TYPE STUDIO</div>
+          <div class="stage-corner stage-corner-br">FRAME <span id="frameCounter">001</span></div>
+        </div>
+        <div class="preview-footer">
+          <div class="preview-tip"><span class="tip-icon">↗</span><span>INTERACT WITH THE CANVAS</span><span class="tip-separator">/</span><span>EXPORT A STATIC FRAME</span></div>
+          <span class="preview-mode" id="modeReadout">WAVE STACK / ACTIVE</span>
+        </div>
+        <div class="mobile-export-wrap"><button class="button button-export" id="mobileExportBtn" type="button">Export PNG</button></div>
+      </section>
+    </main>
+
+    <footer class="app-footer"><span>© KINETIC TYPE STUDIO</span><span>DESIGNED TO MOVE <i>✳</i></span><span>V 1.0.0</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
